@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>African Companies Directory</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background: #12355b;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Category Buttons */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            background: #ddd;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #12355b;
+            color: white;
+        }
+
+        /* Company Grid */
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .company-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .company-card h2 {
+            color: #12355b;
+            margin-bottom: 12px;
+        }
+
+        .company-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .company-category {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .visit-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #12355b;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .visit-btn:hover {
+            background: #e67e22;
+        }
+
+        footer {
+            margin-top: 60px;
+            background: #12355b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>African Companies Directory</h1>
+        <p>Explore companies by industry and category</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Categories -->
+        <div class="categories">
+
+            <button class="category-btn active" onclick="filterCompanies('all', this)">
+                All Companies
+            </button>
+
+            <button class="category-btn" onclick="filterCompanies('packaging', this)">
+                Packaging Manufacturers
+            </button>
+
+            <button class="category-btn" onclick="filterCompanies('plastic', this)">
+                Plastic Packaging
+            </button>
+
+            <button class="category-btn" onclick="filterCompanies('flexible', this)">
+                Flexible Packaging
+            </button>
+
+            <button class="category-btn" onclick="filterCompanies('paper', this)">
+                Paper & Bags
+            </button>
+
+            <button class="category-btn" onclick="filterCompanies('food', this)">
+                Food & Dairy
+            </button>
+
+            <button class="category-btn" onclick="filterCompanies('beverage', this)">
+                Beverages & Breweries
+            </button>
+
+        </div>
+
+        <!-- Companies -->
+        <div class="company-grid">
+
+            <!-- Packaging -->
+            <div class="company-card" data-category="packaging">
+                <span class="company-category">Packaging Manufacturers</span>
+                <h2>Shrink Pack Limited</h2>
+                <p>Packaging manufacturer based in Kenya.</p>
+                <a href="https://shrinkpack.co.ke" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <div class="company-card" data-category="packaging">
+                <span class="company-category">Packaging Manufacturers</span>
+                <h2>Neopack Limited</h2>
+                <p>Kenyan packaging company providing packaging solutions.</p>
+                <a href="https://neopack.co.ke" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <div class="company-card" data-category="packaging">
+                <span class="company-category">Packaging Manufacturers</span>
+                <h2>Tajipack</h2>
+                <p>Packaging company based in Kenya.</p>
+                <a href="https://www.tajipack.co.ke" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <div class="company-card" data-category="packaging">
+                <span class="company-category">Packaging Manufacturers</span>
+                <h2>Thermopak Limited</h2>
+                <p>Packaging manufacturer in Kenya.</p>
+                <a href="https://thermopakkenya.com" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <!-- Plastic Packaging -->
+            <div class="company-card" data-category="plastic">
+                <span class="company-category">Plastic Packaging</span>
+                <h2>Silafrica</h2>
+                <p>African manufacturer of plastic packaging products.</p>
+                <a href="https://silafrica.com" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <div class="company-card" data-category="plastic">
+                <span class="company-category">Plastic Packaging</span>
+                <h2>Kenpack Limited</h2>
+                <p>Kenyan packaging manufacturing company.</p>
+                <a href="https://kenpacklimited.co.ke" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <!-- Food & Dairy -->
+            <div class="company-card" data-category="food">
+                <span class="company-category">Food & Dairy</span>
+                <h2>Brookside Dairy</h2>
+                <p>Major East African dairy and food manufacturing company.</p>
+                <a href="https://brookside.co.ke" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <!-- Beverages -->
+            <div class="company-card" data-category="beverage">
+                <span class="company-category">Beverages & Breweries</span>
+                <h2>East African Breweries (EABL)</h2>
+                <p>Major beverage manufacturer in East Africa.</p>
+                <a href="https://www.eabl.com" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <div class="company-card" data-category="beverage">
+                <span class="company-category">Beverages & Breweries</span>
+                <h2>Keroche Breweries</h2>
+                <p>Kenyan beverage manufacturing company.</p>
+                <a href="https://www.kerochebreweries.com" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <!-- Paper & Bags -->
+            <div class="company-card" data-category="paper">
+                <span class="company-category">Paper & Bags</span>
+                <h2>Blue Nile PP & Craft Paper Bags</h2>
+                <p>Manufacturer of PP and craft paper bags in Ethiopia.</p>
+                <a href="https://www.midrocinvestmentgroup.com/blue-nile-pp-craft-paper-bags-manufacturing-plc/"
+                   target="_blank"
+                   class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <!-- Flexible Packaging -->
+            <div class="company-card" data-category="flexible">
+                <span class="company-category">Flexible Packaging</span>
+                <h2>Classic Packaging PLC</h2>
+                <p>Packaging manufacturer based in Ethiopia.</p>
+                <a href="http://classicpackagingplc.com" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <div class="company-card" data-category="flexible">
+                <span class="company-category">Flexible Packaging</span>
+                <h2>Flexible Packaging Manufacturing PLC</h2>
+                <p>Ethiopian manufacturer specializing in flexible packaging.</p>
+                <a href="https://flexiblepackagingethiopia.com"
+                   target="_blank"
+                   class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+            <!-- Regional Packaging -->
+            <div class="company-card" data-category="packaging">
+                <span class="company-category">Regional Packaging</span>
+                <h2>Plasticam</h2>
+                <p>Cameroon-based packaging company serving the CEMAC region.</p>
+                <a href="https://plasticam.net" target="_blank" class="visit-btn">
+                    Visit Website
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 African Companies Directory</p>
+    </footer>
+
+    <script>
+
+        function filterCompanies(category, button) {
+
+            const cards = document.querySelectorAll(".company-card");
+            const buttons = document.querySelectorAll(".category-btn");
+
+            buttons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            cards.forEach(card => {
+
+                if (category === "all") {
+                    card.classList.remove("hidden");
+                }
+
+                else if (card.dataset.category === category) {
+                    card.classList.remove("hidden");
+                }
+
+                else {
+                    card.classList.add("hidden");
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
